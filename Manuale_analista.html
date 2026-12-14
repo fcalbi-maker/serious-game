@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Manuale di Decodifica Logica - Interfaccia Analista</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 15mm;
+            background-color: #ffffff;
+            @bottom-right {
+                content: "USO ESCLUSIVO ANALISTA • Pagina " counter(page);
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 8pt;
+                color: #94a3b8;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-container {
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 18pt;
+            color: #1e3a8a;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+			text-shadow:
+                0 0 5px #00e5ff,
+                0 0 10px #00e5ff;
+        }
+
+        .security-notice {
+            font-size: 8.5pt;
+            font-weight: bold;
+            color: #dc2626;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        h2 {
+            font-size: 12pt;
+            color: #2563eb;
+            border-left: 4px solid #2563eb;
+            padding-left: 8px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .instruction-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            font-size: 9.5pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 6px 8px;
+            border: 1px solid #1e293b;
+        }
+
+        td {
+            padding: 12px 8px;
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .image-id-cell {
+            font-weight: bold;
+            color: #2563eb;
+            text-align: center;
+            width: 15%;
+            background-color: #f1f5f9;
+        
+            font-size: 28pt;
+            line-height: 1;
+        }
+ 
+        .noise-text {
+            color: #64748b;
+            font-style: italic;
+            font-size: 8.5pt;
+        }
+
+        .action-text {
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .alert-box {
+            background-color: #fff5f5;
+            border: 1px solid #fee2e2;
+            border-left: 4px solid #c53030;
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .alert-title {
+            font-weight: bold;
+            color: #c53030;
+            text-transform: uppercase;
+            font-size: 9.5pt;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Manuale di Decodifica Logica</h1>
+        <div class="security-notice">Uso Esclusivo: ANALISTA — Divieto Assoluto di Comunicazione Vocale</div>
+    </div>
+
+    <div class="instruction-box" style="border-left: 4px solid #dc2626;">
+        <strong>DIRETTIVA OPERATIVA PER L'ANALISTA:</strong> Il tuo ruolo consiste nel filtrare i dati grezzi sotto stress temporale. Ricevi le descrizioni dei simboli da BETA via chat testuale. Confrontale con la tabella sottostante identificando l'identificativo immagine corretto, escludi le stringhe di rumore in corsivo e trasmetti i dati numerici reali al COORDINATORE unicamente tramite testo.
+    </div>
+
+    <h2>Sezione 1: Matrice Primaria di Allineamento (Ricerca non Sequenziale)</h2>
+    <p>All'attivazione di un nuovo turno di gioco, cerca l'identificativo dell'immagine corrispondente alla descrizione fornita da BETA. Nota: la tabella contiene elementi di puro disturbo per confondere la decodifica.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Riferimento Immagine</th>
+                <th>Protocollo Logico</th>
+                <th>Fattore di Rumore Cognitivo (Ignorare)</th>
+                <th>Azione Reale (Configurazione Manopole)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="image-id-cell">⊞</td>
+                <td><code>PROT-OMEGA</code></td>
+                <td class="noise-text">Massa molecolare stimata: 14.07 u su canale BUS attivo</td>
+                <td class="action-text">Manopola A: 5 | Manopola B: 6</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">❧</td>
+                <td><code>PROT-SIGMA</code></td>
+                <td class="noise-text">Resistenza al silicio attiva su nodo di derivazione 12</td>
+                <td class="action-text">Manopola A: 3 | Manopola B: 5</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">✣</td>
+                <td><code>PROT-DELTA</code></td>
+                <td class="noise-text">Frequenza di clock BUS campionata a 2.4 GHz nominali</td>
+                <td class="action-text">Manopola A: 2 | Manopola B: 7</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">✤</td>
+                <td><code>PROT-KAPPA</code></td>
+                <td class="noise-text">Tolleranza termica critica rilevata sul nucleo interno</td>
+                <td class="action-text">Manopola A: 4 | Manopola B: 1</td>
+            </tr>
+            <tr style="background-color: #fef2f2;">
+                <td class="image-id-cell" style="color: #991b1b;">◉</td>
+                <td class="noise-text"><code>PROT-ECHO [RUMORE 1]</code></td>
+                <td class="noise-text">Errore di allocazione dinamica sul buffer di rete 0x09</td>
+                <td class="noise-text" style="font-weight: bold; color: #991b1b;">SISTEMA INERTE - NON INVIARE DATI</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">⊠</td>
+                <td><code>PROT-ZETA</code></td>
+                <td class="noise-text">Rifrazione ottica prismatica ottimale su lente focale</td>
+                <td class="action-text">Manopola A: 1 | Manopola B: 9</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">⌘</td>
+                <td><code>PROT-THETA</code></td>
+                <td class="noise-text">Asse di puntamento azimutale pre-calibrato a zero</td>
+                <td class="action-text">Manopola A: 9 | Manopola B: 0</td>
+            </tr>
+            <tr style="background-color: #fef2f2;">
+                <td class="image-id-cell" style="color: #991b1b;">✦</td>
+                <td class="noise-text"><code>PROT-UPSILON [RUMORE 2]</code></td>
+                <td class="noise-text">Sovrapposizione vettoriale rilevata sul quadrante ausiliario</td>
+                <td class="noise-text" style="font-weight: bold; color: #991b1b;">VALORE NULLO - IGNORARE IL TURNO</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">✥</td>
+                <td><code>PROT-BETA</code></td>
+                <td class="noise-text">Struttura alveolare a densità variabile su modulo guscio</td>
+                <td class="action-text">Manopola A: 8 | Manopola B: 3</td>
+            </tr>
+            <tr style="background-color: #fef2f2;">
+                <td class="image-id-cell" style="color: #991b1b;">⌖</td>
+                <td class="noise-text"><code>PROT-PHI [RUMORE 3]</code></td>
+                <td class="noise-text">Saturazione del nucleo magnetico per induzione parassita</td>
+                <td class="noise-text" style="font-weight: bold; color: #991b1b;">DATO CORROTTO - RIGETTARE INPUT</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">☍</td>
+                <td><code>PROT-GAMMA</code></td>
+                <td class="noise-text">Loop logico ridondante intercettato nel firmware ausiliario</td>
+                <td class="action-text">Manopola A: 7 | Manopola B: 4</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">⟢</td>
+                <td><code>PROT-ALPHA</code></td>
+                <td class="noise-text">Codice sorgente deprecato revisione hardware 2024</td>
+                <td class="action-text">Manopola A: 6 | Manopola B: 2</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Sezione 2: Protocollo di Compensazione Assetto</h2>
+    <p>Dopo la regolazione delle manopole, l'assetto subirà uno sbilanciamento comunicato numericamente da BETA. Calcola la contromisura geometrica applicando la <strong>regola dell'inversione algebrica del segno</strong>:</p>
+    <div class="instruction-box">
+        <ul>
+            <li>Se BETA rileva un valore di <strong>PITCH NEGATIVO</strong> (Es: <code>-15°</code>) ➔ Ordina al COORDINATORE di far impostare ad ALPHA lo slider <strong>Pitch su valore POSITIVO</strong> (Es: <code>+15°</code>).</li>
+            <li>Se BETA rileva un valore di <strong>ROLL POSITIVO</strong> (Es: <code>+30°</code>) ➔ Ordina al COORDINATORE di far impostare ad ALPHA lo slider <strong>Roll su valore NEGATIVO</strong> (Es: <code>-30°</code>).</li>
+        </ul>
+        <span class="noise-text">Calcolo di disturbo: La stabilizzazione richiede il bilanciamento dell'angolo di Coriolis indotto ($Pitch^2 \times Roll$). Ignorare la formula.</span>
+    </div>
+
+    <h2>Sezione 3: Procedure Ausiliarie per Eventi Critici (Input Osservatore)</h2>
+    <p>Durante lo svolgimento della sessione, l'Osservatore esterno ha la facoltà di inserire in tempo reale specifiche complicazioni e imprevisti operativi per ostacolare il team:</p>
+    
+    <div class="alert-box">
+        <div class="alert-title">⚠️ Attivazione Variabili e Complicazioni Esterne</div>
+        <p style="margin-bottom: 8px;">L'Osservatore può introdurre in qualunque momento le seguenti tre alterazioni di scenario:</p>
+        <ul style="margin-bottom: 5px; padding-left: 20px;">
+            <li><strong>Accensione Spie / Generazione Allarmi:</strong> Attivazione improvvisa di segnali luminosi di guasto o anomalie sui moduli hardware di plancia.</li>
+            <li><strong>Manipolazione di Pitch e Roll:</strong> Variazione e sbilanciamento arbitrario dei parametri geometrici di assetto a proprio piacimento.</li>
+            <li><strong>Attivazione Silenzio Chat:</strong> Interruzione programmata e blocco immediato dell'uso della comunicazione testuale a schermo.</li>
+        </ul>
+        <p style="margin-top: 8px; margin-bottom: 0; font-weight: bold; color: #9b2c2c;">
+            PROTOCOLLO INTERVENTO: Nel caso in cui l'Osservatore introduca una o più di queste variabili, i giocatori dovranno prestare la massima attenzione per riprendere tempestivamente in mano la situazione. Sarà necessario modificare adeguatamente lo svolgimento del turno di gioco corrente, adattando i flussi informativi e i tempi di esecuzione in base alle rigide regole imposte dall'Osservatore sul momento.
+        </p>
+    </div>
+
+    <h2>Sezione 4: Protocolli di Rete e Gestione Sessione</h2>
+    <p>L'andamento complessivo del gioco risponde a due macro-comandi globali attivati dall'interfaccia dell'Osservatore esterna:</p>
+    <ul>
+        <li><code>NUOVA PARTITA</code>: Inizializza l'ambiente di simulazione. Svuota la cronologia delle tue chat testuali, ripristina il timer principale del COORDINATORE a 10:00 e azzera gli indicatori d'errore di ALPHA e BETA.</li>
+        <li><code>CHIUDI PARTITA</code>: Forza l'interruzione immediata della sessione. Blocca il timer, congela i controlli di tutte le interfacce e compila il file log finale per la valutazione delle performance di squadra.</li>
+    </ul>
+
+</body>
+</html>

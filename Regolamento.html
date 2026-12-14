@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Manuale del Giocatore - Regolamento di Gioco</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #ffffff;
+            @bottom-right {
+                content: "Pagina " counter(page);
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 9pt;
+                color: #7f8c8d;
+            }
+            @bottom-left {
+                content: "Manuale Operativo di Briefing";
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 9pt;
+                color: #7f8c8d;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.4;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            font-size: 20pt;
+            color: #1a365d;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 5px;
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 11pt;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 13.5pt;
+            color: #2b6cb0;
+            border-left: 4px solid #2b6cb0;
+            padding-left: 10px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-title {
+            font-weight: bold;
+            color: #c53030;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 10pt;
+        }
+
+        .role-container {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+        }
+
+        .role-block {
+            display: table-row;
+        }
+
+        .role-name {
+            display: table-cell;
+            width: 30%;
+            font-weight: bold;
+            color: #1a365d;
+            padding: 8px 10px;
+            background-color: #ebf8ff;
+            border: 1px solid #bee3f8;
+            vertical-align: top;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .role-desc {
+            display: table-cell;
+            width: 70%;
+            padding: 8px 12px;
+            background-color: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-left: none;
+            vertical-align: top;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .step-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .step-item {
+            position: relative;
+            margin-bottom: 12px;
+            padding-left: 30px;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 1px;
+            background-color: #2b6cb0;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 9pt;
+            font-weight: bold;
+            line-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Regolamento di Gioco</h1>
+    <div class="subtitle">Serious Game di Addestramento per la Comunicazione Avanzata e il Decision Making</div>
+
+    <div class="highlight-box" style="border-left: 4px solid #2b6cb0;">
+        <strong>BENVENUTI OPERATORI.</strong> Siete stati assegnati a un'unità di gestione delle emergenze. Il vostro scopo collettivo è stabilizzare il sistema centrale durante il gioco, un'infrastruttura digitale critica che richiede una perfetta sincronizzazione delle informazioni. Per vincere dovrete completare con successo <strong>3 turni consecutivi</strong> di allineamento prima dello scadere del tempo.
+    </div>
+
+    <h2>1. L'Architettura del Team: I 4 Ruoli Operativi</h2>
+    <p>La squadra è divisa rigidamente in due sotto-unità dislocate in spazi diversi o impossibilitate a guardare lo schermo dei colleghi. La cooperazione è protetta dai canali di comunicazione messi a disposizione dalle interfacce.</p>
+    
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">BETA<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Posizione: Campo)</span></div>
+            <div class="role-desc">
+                <strong>Scopo:</strong> Rappresenta gli "occhi" del team sul macchinario e monitora costantemente lo stato dei sistemi.<br>
+                <strong>Cosa vede:</strong> Ha una <em>Matrice 3x3</em> contenente glifi geometrici in cui un'icona lampeggia a inizio turno. Possiede inoltre i monitor di telemetria dell'assetto (valori numerici di Pitch e Roll).<br>
+                <strong>Come comunica:</strong> Può scrivere <strong>solo in chat</strong> verso l'ANALISTA e parlare a voce con il resto del team.
+            </div>
+        </div>
+    </div>
+
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">ALPHA<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Posizione: Campo)</span></div>
+            <div class="role-desc">
+                <strong>Scopo:</strong> Rappresenta le "braccia" operative del team. Configura e applica fisicamente le calibrazioni sulla macchina.<br>
+                <strong>Cosa vede:</strong> Possiede i controlli fisici di regolazione: la <em>Manopola A</em> e la <em>Manopola B</em> (graduate da 0 a 9) e gli slider mobili per correggere gli angoli di Pitch e Roll.<br>
+                <strong>Come comunica:</strong> Riceve ordini scritti dal COORDINATORE in una chat dedicata ed è sempre connesso al canale vocale.
+            </div>
+        </div>
+    </div>
+
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">ANALISTA<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Posizione: Centrale)</span></div>
+            <div class="role-desc">
+                <strong>Scopo:</strong> Agisce come il "cervello" logico del gruppo. Filtra le informazioni e isola le soluzioni procedurali.<br>
+                <strong>Cosa vede:</strong> Ha acesso esclusivo al <em>Manuale Operativo Digitale</em>. Gestisce due chat testuali separate in parallelo: una connessa con BETA e una con il COORDINATORE.<br>
+                <strong>Come comunica:</strong> <strong>Non può usare la voce</strong>. Comunica esclusivamente digitando testo nelle rispettive finestre di chat a destra del suo schermo.
+            </div>
+        </div>
+    </div>
+
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">COORDINATORE<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Posizione: Centrale)</span></div>
+            <div class="role-desc">
+                <strong>Scopo:</strong> È il Leader del nucleo. Gestisce i tempi della missione, valida le sequenze e impartisce gli ordini finali.<br>
+                <strong>Cosa vede:</strong> Monitora il <em>Timer Missione</em> (10:00 minuti), la check-list di avanzamento degli obiettivi del team e possiede il grande comando finale <strong>"INVIA COMANDI A ALPHA"</strong>.<br>
+                <strong>Come comunica:</strong> Riceve dati scritti dall'ANALISTA via chat, impartisce ordini scritti o vocali ad ALPHA e coordina l'intera squadra a voce.
+            </div>
+        </div>
+    </div>
+
+    <h2>2. Flusso di Gioco: Come si svolge un Turno</h2>
+    <p>Ogni turno si sviluppa seguendo una catena sequenziale obbligatoria in 5 passi. Saltare un passaggio o agire senza coordinamento blocca l'avanzamento.</p>
+    
+    <ul class="step-list">
+        <li class="step-item">
+            <span class="step-number">1</span>
+            <strong>Identificazione dell'Icona:</strong> All'inizio del turno, una delle icone sulla griglia di <strong>BETA</strong> comincia a lampeggiare. BETA deve descrivere immediatamente il glifo geometrico esatto, scrivendolo nella chat dell'<strong>ANALISTA</strong>.
+        </li>
+        <li class="step-item">
+            <span class="step-number">2</span>
+            <strong>Decodifica del Protocollo:</strong> L'ANALISTA legge il messaggio di BETA, consulta il Manuale Digitale a sinistra sullo schermo, individua il protocollo corrispondente e isola i valori corretti per le manopole (scartando i dati inutili di rumore). Successivamente, digita i valori numerici nella chat del <strong>COORDINATORE</strong>.
+        </li>
+        <li class="step-item">
+            <span class="step-number">3</span>
+            <strong>Emissione dell'Ordine e Echo-Back:</strong> Il COORDINATORE riceve la soluzione e ordina ad <strong>ALPHA</strong>, prediligendo la voce o la chat, di impostare i parametri (Es: <em>"Manopola A su 4, Manopola B su 2"</em>). ALPHA <strong>deve ripetere a voce l'ordine ricevuto (Echo-Back)</strong> prima di toccare i comandi per confermare la corretta ricezione.
+        </li>
+        <li class="step-item">
+            <span class="step-number">4</span>
+            <strong>Compensazione dell'Assetto:</strong> Una volta impostate le manopole, l'assetto del sistema subirà una deviazione geometrica artificiale. BETA leggerà i valori numerici di sbilanciamento (es: <em>Pitch a -20°</em>) e li comunicherà. L'ANALISTA indicherà la correzione speculare invertendo il segno. ALPHA sposterà i cursori bianchi (Pitch/Roll) sui valori compensati e premerà il tasto verde <strong>"APPLICA REGOLAZIONI"</strong>.
+        </li>
+        <li class="step-item">
+            <span class="step-number">5</span>
+            <strong>Validazione e Chiusura del Turno:</strong> Se i dati applicati da ALPHA sono corretti, l'interfaccia del <strong>COORDINATORE</strong> sbloccherà il grande pulsante centrale, che si illuminerà di verde. Il COORDINATORE premerà il pulsante: a quel punto tutte le interfacce lampeggeranno confermando la stabilizzazione, la check-list avanzerà e l'app genererà in automatico un nuovo simbolo, avviando il turno successivo.
+        </li>
+    </ul>
+
+    <h2>3. Le Variabili Improvvise e le Azioni dell'Osservatore</h2>
+    <p>Durante lo svolgimento del gioco, l'ambiente di simulazione può subire improvvise criticità e anomalie strutturali indotte dall'esterno in tempo reale. L'Osservatore ha il pieno controllo operativo sulle variabili e può destabilizzare il sistema attraverso azioni dirette:</p>
+    <ul>
+        <li><strong>Generazione Allarmi:</strong> L'Osservatore può far scattare in qualsiasi momento guasti e anomalie tecniche legate ai moduli hardware del sistema (elettrico, idraulico o termico).</li>
+        <li><strong>Manipolazione Arbitraria dell'Assetto:</strong> L'Osservatore ha il potere di modificare e sballare a proprio piacimento i parametri geometrici di Pitch e Roll, rompendo l'allineamento trovato dal team.</li>
+        <li><strong>Blocco delle Comunicazioni (Silenzio Chat):</strong> L'Osservatore può imporre restrizioni sulle reti, attivando il comando di silenzio chat per inibire l'uso dello scambio testuale.</li>
+    </ul>
+    <p>In presenza di queste variabili instabili, i canali ordinari si complicano. Sta interamente alla prontezza e alla capacità di coordinamento dei giocatori riprendere in mano la situazione, adattare i flussi comunicativi e recuperare il controllo dell'assetto prima che sia troppo tardi.</p>
+
+    <h2>4. Condizioni di Sconfitta Immediata (Game Over)</h2>
+    <p>La simulazione richiede un approccio rigoroso e ad alta affidabilità. La partita si interrompe con un fallimento istantaneo se si verifica anche una sola delle seguenti condizioni:</p>
+    
+    <div class="highlight-box" style="border-left: 4px solid #c53030; background-color: #fff5f5;">
+        <div class="highlight-title">⚠️ Trigger di Sconfitta Istantanea</div>
+        <ol style="margin-bottom: 0; padding-left: 15px;">
+            <li><strong>Scadere del Tempo:</strong> Se il timer generale sull'interfaccia del COORDINATORE raggiunge lo 00:00 prima che siano state completate con successo tutte e 3 le sequenze stabilizzanti.</li>
+            <li><strong>Crash Strutturale d'Assetto:</strong> Se l'assetto (Pitch/Roll) modificato dall'Osservatore o inserito erroneamente supera la soglia critica di tolleranza (±40°) e rimane in zona rossa per più di 5 secondi consecutivi senza che vengano applicate le opportune correzioni speculari.</li>
+            <li><strong>Blocco di Sicurezza per Tentativi:</strong> Se ALPHA preme il tasto "APPLICA REGOLAZIONI" immettendo parametri errati a caso per 3 volte consecutive senza l'avvenuta decodifica delle istruzioni da parte dell'ANALISTA.</li>
+            <li><strong>Violazione dei Canali Vincolati:</strong> Se durante le restrizioni applicate dall'Osservatore (es. Silenzio Chat) un operatore forza l'invio di messaggi via testo ignorando i vincoli di rete, l'Osservatore applicherà una penalità sottraendo immediatamente 2 minuti dal tempo rimanente, accelerando il Game Over.</li>
+        </ol>
+    </div>
+
+    <h2>5. Linee Guida per una Sincronizzazione Efficace</h2>
+    <ul>
+        <li><strong>Evitare azioni casuali:</strong> Ogni input non verificato genera errori cumulativi nel software che portano al blocco di sicurezza del sistema.</li>
+        <li><strong>Applicare la Closed-Loop Communication:</strong> Chi riceve un ordine (l'ANALISTA in chat o ALPHA a voce) deve confermarne l'esatta comprensione ripetendo i dati numerici essenziali prima dell'esecuzione.</li>
+        <li><strong>Rispettare la divisione dei compiti:</strong> Il COORDINATORE supervisiona e decide, l'ANALISTA detiene l'interpretazione del manuale scritto, BETA monitora lo stato visivo e ALPHA opera sui comandi. La sovrapposizione dei ruoli satura i canali e genera il caos.</li>
+    </ul>
+
+</body>
+</html>
