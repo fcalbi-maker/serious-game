@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Player Manual - Game Rulebook</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #ffffff;
+            @bottom-right {
+                content: "Page " counter(page);
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 9pt;
+                color: #7f8c8d;
+            }
+            @bottom-left {
+                content: "Operational Briefing Manual";
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 9pt;
+                color: #7f8c8d;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.4;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            font-size: 20pt;
+            color: #1a365d;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 5px;
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 11pt;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 13.5pt;
+            color: #2b6cb0;
+            border-left: 4px solid #2b6cb0;
+            padding-left: 10px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-title {
+            font-weight: bold;
+            color: #c53030;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 10pt;
+        }
+
+        .role-container {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+        }
+
+        .role-block {
+            display: table-row;
+        }
+
+        .role-name {
+            display: table-cell;
+            width: 30%;
+            font-weight: bold;
+            color: #1a365d;
+            padding: 8px 10px;
+            background-color: #ebf8ff;
+            border: 1px solid #bee3f8;
+            vertical-align: top;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .role-desc {
+            display: table-cell;
+            width: 70%;
+            padding: 8px 12px;
+            background-color: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-left: none;
+            vertical-align: top;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .step-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .step-item {
+            position: relative;
+            margin-bottom: 12px;
+            padding-left: 30px;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 1px;
+            background-color: #2b6cb0;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 9pt;
+            font-weight: bold;
+            line-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Game Rulebook</h1>
+    <div class="subtitle">Training Serious Game for Advanced Communication and Decision-Making</div>
+
+    <div class="highlight-box" style="border-left: 4px solid #2b6cb0;">
+        <strong>WELCOME OPERATORS.</strong> You have been assigned to an emergency management unit. Your collective goal is to stabilize the central system during the simulation—a critical digital infrastructure requiring seamless information synchronization. To win, you must successfully complete <strong>3 consecutive alignment rounds</strong> before time runs out.
+    </div>
+
+    <h2>1. Team Architecture: The 4 Operational Roles</h2>
+    <p>The team is strictly divided into two sub-units stationed in separate locations or prevented from viewing their teammates' screens. Cooperation is mediated through the communication channels provided by the system interfaces.</p>
+    
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">BETA<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Location: Field)</span></div>
+            <div class="role-desc">
+                <strong>Purpose:</strong> Acts as the team's "eyes" on the machinery, continuously monitoring system status.<br>
+                <strong>What they see:</strong> A <em>3x3 Matrix</em> containing geometric glyphs where one icon flashes at the start of each round. They also view the attitude telemetry monitors (numerical values for Pitch and Roll).<br>
+                <strong>How they communicate:</strong> Can send text messages <strong>only via chat</strong> to the ANALYST and speak via voice channel with the rest of the team.
+            </div>
+        </div>
+    </div>
+
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">ALPHA<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Location: Field)</span></div>
+            <div class="role-desc">
+                <strong>Purpose:</strong> Acts as the team's operational "hands," physically configuring and applying calibrations to the machine.<br>
+                <strong>What they see:</strong> Physical adjustment controls: <em>Knob A</em> and <em>Knob B</em> (graduated from 0 to 9) and movable sliders to correct Pitch and Roll angles.<br>
+                <strong>How they communicate:</strong> Receives written orders from the COORDINATOR in a dedicated chat and remains connected to the voice channel at all times.
+            </div>
+        </div>
+    </div>
+
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">ANALYST<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Location: Headquarters)</span></div>
+            <div class="role-desc">
+                <strong>Purpose:</strong> Acts as the group's logical "brain," filtering incoming information and isolating procedural solutions.<br>
+                <strong>What they see:</strong> Exclusive access to the <em>Digital Operational Manual</em>. Manages two separate text chats simultaneously: one connected to BETA and one to the COORDINATOR.<br>
+                <strong>How they communicate:</strong> <strong>Cannot use voice communication</strong>. Communicates exclusively by typing in the respective chat windows on the right side of their screen.
+            </div>
+        </div>
+    </div>
+
+    <div class="role-container">
+        <div class="role-block">
+            <div class="role-name">COORDINATOR<br><span style="font-size: 8pt; font-weight: normal; color: #4a5568;">(Location: Headquarters)</span></div>
+            <div class="role-desc">
+                <strong>Purpose:</strong> Acts as the unit Leader, managing mission timing, validating sequences, and issuing final orders.<br>
+                <strong>What they see:</strong> Monitors the <em>Mission Timer</em> (10:00 minutes), the team's objective progress checklist, and controls the main final command button: <strong>"SEND COMMANDS TO ALPHA"</strong>.<br>
+                <strong>How they communicate:</strong> Receives written data from the ANALYST via chat, issues written or verbal orders to ALPHA, and coordinates the entire team via voice.
+            </div>
+        </div>
+    </div>
+
+    <h2>2. Gameplay Flow: How a Round Works</h2>
+    <p>Each round follows a mandatory 5-step sequential chain. Skipping a step or acting without coordination halts mission progress.</p>
+    
+    <ul class="step-list">
+        <li class="step-item">
+            <span class="step-number">1</span>
+            <strong>Icon Identification:</strong> At the start of the round, one of the icons on <strong>BETA's</strong> grid begins to flash. BETA must immediately describe the exact geometric glyph by typing it into the <strong>ANALYST's</strong> chat.
+        </li>
+        <li class="step-item">
+            <span class="step-number">2</span>
+            <strong>Protocol Decoding:</strong> The ANALYST reads BETA's message, consults the Digital Manual on the left side of their screen, identifies the corresponding protocol, and isolates the correct knob values (filtering out irrelevant noise data). They then type the numerical values into the <strong>COORDINATOR's</strong> chat.
+        </li>
+        <li class="step-item">
+            <span class="step-number">3</span>
+            <strong>Order Issuance and Echo-Back:</strong> The COORDINATOR receives the solution and instructs <strong>ALPHA</strong> (preferably via voice or chat) to set the parameters (e.g., <em>"Knob A to 4, Knob B to 2"</em>). ALPHA <strong>must verbally repeat the order received (Echo-Back)</strong> before touching the controls to confirm accurate reception.
+        </li>
+        <li class="step-item">
+            <span class="step-number">4</span>
+            <strong>Attitude Compensation:</strong> Once the knobs are set, the system's attitude undergoes an artificial geometric deviation. BETA reads the numerical imbalance values (e.g., <em>Pitch at -20°</em>) and reports them. The ANALYST determines the mirror correction by inverting the sign. ALPHA moves the white sliders (Pitch/Roll) to the compensated values and presses the green <strong>"APPLY ADJUSTMENTS"</strong> button.
+        </li>
+        <li class="step-item">
+            <span class="step-number">5</span>
+            <strong>Round Validation and Closure:</strong> If the settings applied by ALPHA are correct, the <strong>COORDINATOR's</strong> interface unlocks the large central button, which lights up green. The COORDINATOR presses the button: all interfaces flash to confirm stabilization, the checklist advances, and the application automatically generates a new symbol, initiating the next round.
+        </li>
+    </ul>
+
+    <h2>3. Sudden Variables and Observer Actions</h2>
+    <p>During gameplay, the simulation environment may experience sudden critical events and structural anomalies triggered externally in real time. The Observer holds full operational control over environmental variables and can destabilize the system through direct interventions:</p>
+    <ul>
+        <li><strong>Alarm Generation:</strong> The Observer can trigger technical faults and anomalies at any moment across system hardware modules (electrical, hydraulic, or thermal).</li>
+        <li><strong>Arbitrary Attitude Manipulation:</strong> The Observer can alter and destabilize Pitch and Roll geometric parameters at will, disrupting the alignment achieved by the team.</li>
+        <li><strong>Communication Lockout (Chat Silence):</strong> The Observer can impose network restrictions by activating the chat silence command, disabling text-based exchanges.</li>
+    </ul>
+    <p>When these unstable variables occur, standard communication channels are disrupted. It is entirely up to the players' alertness and coordination skills to regain control of the situation, adapt communication workflows, and restore attitude stability before it is too late.</p>
+
+    <h2>4. Immediate Defeat Conditions (Game Over)</h2>
+    <p>The simulation demands a rigorous, high-reliability approach. The session ends in an instant failure if any one of the following conditions occurs:</p>
+    
+    <div class="highlight-box" style="border-left: 4px solid #c53030; background-color: #fff5f5;">
+        <div class="highlight-title">⚠️ Instant Defeat Triggers</div>
+        <ol style="margin-bottom: 0; padding-left: 15px;">
+            <li><strong>Time Expiration:</strong> The main timer on the COORDINATOR's interface reaches 00:00 before all 3 stabilizing sequences are successfully completed.</li>
+            <li><strong>Structural Attitude Crash:</strong> The attitude (Pitch/Roll), whether altered by the Observer or entered incorrectly, exceeds the critical tolerance threshold (±40°) and remains in the red zone for more than 5 consecutive seconds without the proper mirror corrections being applied.</li>
+            <li><strong>Attempt Security Lockout:</strong> ALPHA presses the "APPLY ADJUSTMENTS" button while entering random, incorrect parameters 3 consecutive times without waiting for decoded instructions from the ANALYST.</li>
+            <li><strong>Restricted Channel Violation:</strong> During network restrictions imposed by the Observer (e.g., Chat Silence), an operator forces text messages in violation of channel constraints. The Observer will apply an immediate penalty by subtracting 2 minutes from the remaining time, accelerating Game Over.</li>
+        </ol>
+    </div>
+
+    <h2>5. Guidelines for Effective Synchronization</h2>
+    <ul>
+        <li><strong>Avoid random inputs:</strong> Every unverified input generates cumulative software errors that lead to a system security lockout.</li>
+        <li><strong>Apply Closed-Loop Communication:</strong> Anyone receiving an order (the ANALYST via chat or ALPHA via voice) must confirm accurate understanding by repeating the essential numerical data before executing the action.</li>
+        <li><strong>Respect task division:</strong> The COORDINATOR supervises and decides, the ANALYST interprets the written manual, BETA monitors visual status, and ALPHA operates the controls. Role overlap saturates communication channels and creates chaos.</li>
+    </ul>
+
+</body>
+</html>
