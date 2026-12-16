@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Europe on the Road — an interactive cultural fair for young Europeans.">
+<title>Europe on the Road — Cultural Fair for Young Europeans</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#1726d4;--blue:#2638ed;--orange:#ff6b35;--yellow:#f6d84a;--cream:#f6f3e9;--paper:#fffdf6;--green:#b7d94b;--muted:#596078;--line:rgba(23,38,212,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Space Grotesk',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:rgba(246,243,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:-.06em;font-size:19px}.brand span{color:var(--orange)}.navlinks{display:flex;gap:26px;font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.navlinks a:hover{color:var(--orange)}
+.hero{min-height:88vh;padding:8vh 7vw 7vh;position:relative;overflow:hidden;background:var(--blue);color:var(--cream);display:flex;flex-direction:column;justify-content:space-between}
+.kicker,.eyebrow{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.13em}.kicker{display:flex;gap:12px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block;box-shadow:0 0 0 5px rgba(246,216,74,.15)}
+.hero h1{font-size:clamp(64px,12vw,176px);line-height:.82;letter-spacing:-.095em;margin:8vh 0 4vh;max-width:1100px;font-weight:700}.hero h1 em{font-style:normal;color:var(--yellow)}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px}.hero-bottom p{max-width:430px;font-size:17px;line-height:1.5;margin:0;color:#e3e5ff}.hero-tag{font:11px 'DM Mono',monospace;text-align:right;line-height:1.8;color:var(--yellow)}
+.orbit{position:absolute;width:370px;height:370px;border:1px solid rgba(255,255,255,.25);border-radius:50%;right:7%;top:20%;pointer-events:none}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.2);border-radius:50%;inset:38px}.orbit:after{inset:85px}.orbit .orb{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--orange);top:45px;right:45px;box-shadow:0 0 0 12px rgba(255,107,53,.15);animation:orbit 12s linear infinite}@keyframes orbit{to{transform:rotate(360deg) translateX(0)}}
+section{padding:110px 7vw}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:start;margin-bottom:54px}.eyebrow{color:var(--orange)}h2{font-size:clamp(42px,6vw,82px);letter-spacing:-.075em;line-height:.92;margin:14px 0 0;max-width:760px}.section-index{font:12px 'DM Mono',monospace;color:var(--muted)}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:start}.intro .big{font-size:clamp(25px,3vw,42px);line-height:1.16;letter-spacing:-.045em;margin:0}.intro .small{font-size:16px;line-height:1.7;color:var(--muted);max-width:470px}
+.challenge{background:var(--yellow);color:var(--ink)}.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.challenge-card{border:1px solid rgba(23,38,212,.3);padding:26px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}.challenge-card:hover{background:var(--blue);color:white;transform:translateY(-6px)}.challenge-card b{font:12px 'DM Mono',monospace}.challenge-card p{font-size:22px;line-height:1.15;letter-spacing:-.04em;margin:35px 0 0}
+.experience{background:var(--paper)}.experience-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.experience-card{padding:30px;background:var(--cream);min-height:250px;position:relative;overflow:hidden;transition:.25s}.experience-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(23,38,212,.1)}.experience-card .num{font:12px 'DM Mono',monospace;color:var(--orange)}.experience-card h3{font-size:30px;letter-spacing:-.06em;margin:45px 0 10px}.experience-card p{max-width:420px;color:var(--muted);line-height:1.6;margin:0}.shape{position:absolute;width:100px;height:100px;border-radius:50%;right:25px;top:25px;background:var(--yellow);opacity:.85}.experience-card:nth-child(2) .shape{border-radius:8px;background:var(--orange);transform:rotate(20deg)}.experience-card:nth-child(3) .shape{background:var(--green);border-radius:0 50% 50% 50%}.experience-card:nth-child(4) .shape{background:var(--blue);border:18px solid #aeb6ff}
+.partners{background:var(--blue);color:var(--cream)}.partners h2{max-width:850px}.partner-layout{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.mapbox{background:#1b2ac0;border:1px solid rgba(255,255,255,.2);padding:22px;border-radius:4px}.mapbox svg{width:100%;height:auto;display:block}.map-note{font:10px 'DM Mono',monospace;color:#c9ceff;margin-top:12px}.partner-list{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.partner{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22)}.partner strong{display:block;font-size:19px}.partner span{font:10px 'DM Mono',monospace;color:var(--yellow);text-transform:uppercase}
+.roadmap{background:var(--cream)}.timeline{border-top:1px solid var(--line)}.phase{display:grid;grid-template-columns:150px 1fr 1.2fr;gap:25px;padding:27px 0;border-bottom:1px solid var(--line);align-items:start}.phase .month{font:12px 'DM Mono',monospace;color:var(--orange)}.phase h3{font-size:25px;letter-spacing:-.05em;margin:0}.phase p{margin:0;color:var(--muted);line-height:1.6}
+.impact{background:var(--orange);color:#1a1b3e}.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{border-top:1px solid rgba(26,27,62,.45);padding-top:18px}.metric strong{display:block;font-size:clamp(48px,7vw,92px);letter-spacing:-.09em;line-height:1}.metric span{font:11px 'DM Mono',monospace;text-transform:uppercase}.impact-note{max-width:660px;font-size:18px;line-height:1.55;margin-top:60px}
+.footer{background:#151b67;color:var(--cream);padding:70px 7vw;display:flex;justify-content:space-between;gap:30px;align-items:end}.footer h2{font-size:clamp(42px,7vw,90px);max-width:700px}.footer small{font:10px 'DM Mono',monospace;color:#c9ceff;line-height:1.8;text-align:right}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){.nav{padding:15px 5vw}.navlinks{gap:12px;font-size:9px}.navlinks a:nth-child(2),.navlinks a:nth-child(4){display:none}.hero{min-height:78vh;padding:7vh 6vw}.hero h1{font-size:clamp(60px,17vw,110px);margin:9vh 0}.orbit{width:210px;height:210px;right:-60px;top:20%;opacity:.65}.hero-bottom,.section-head,.footer{align-items:flex-start;flex-direction:column}.hero-tag{text-align:left}.hero-bottom p{font-size:15px}section{padding:75px 6vw}.intro,.partner-layout{grid-template-columns:1fr}.challenge-grid,.impact-grid{grid-template-columns:1fr}.experience-grid{grid-template-columns:1fr}.phase{grid-template-columns:1fr;gap:8px}.partner-list{grid-template-columns:1fr 1fr}.footer small{text-align:left}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="#top">EUROPE <span>ON</span> THE ROAD</a>
+  <div class="navlinks"><a href="#vision">Vision</a><a href="#experience">Experience</a><a href="#partners">Partners</a><a href="#roadmap">Roadmap</a></div>
+</nav>
+<header class="hero" id="top">
+  <div class="kicker"><i class="dot"></i> A cultural fair for young Europeans <span>·</span> Project concept</div>
+  <div class="orbit"><i class="orb"></i></div>
+  <h1>EUROPE<br>ON THE <em>ROAD.</em></h1>
+  <div class="hero-bottom">
+    <p>An interactive cultural fair designed to bring Europe closer to young people — through immersive experiences, creative encounters and shared discovery.</p>
+    <div class="hero-tag">FLORENCE, ITALY<br>6 COUNTRIES + PARTNERS<br>23–24 MONTHS</div>
+  </div>
+</header>
+<section id="vision">
+  <div class="section-head reveal"><div><div class="eyebrow">01 / THE VISION</div><h2>Making Europe<br>an experience.</h2></div><div class="section-index">CONCEPT & CONTEXT</div></div>
+  <div class="intro reveal">
+    <p class="big">What if young people could explore Europe not through a textbook, but by moving through its cultures, stories and perspectives?</p>
+    <div class="small">Europe on the Road responds to the distance many young people feel from European citizenship and cultural diversity. The project proposes an accessible, participatory space where students can encounter different perspectives, question stereotypes and engage with Europe as a shared cultural space.</div>
+  </div>
+</section>
+<section class="challenge">
+  <div class="section-head reveal"><div><div class="eyebrow">02 / THE CHALLENGE</div><h2>From passive audience<br>to active explorers.</h2></div><div class="section-index">WHY IT MATTERS</div></div>
+  <div class="challenge-grid reveal">
+    <article class="challenge-card"><b>01 — DISTANCE</b><p>European citizenship can feel abstract and far removed from young people's everyday lives.</p></article>
+    <article class="challenge-card"><b>02 — STEREOTYPES</b><p>Ideas about identity, migration and belonging can persist without spaces for dialogue.</p></article>
+    <article class="challenge-card"><b>03 — ENGAGEMENT</b><p>Traditional cultural formats do not always invite young people to participate actively.</p></article>
+  </div>
+</section>
+<section class="experience" id="experience">
+  <div class="section-head reveal"><div><div class="eyebrow">03 / THE EXPERIENCE</div><h2>A fair made of<br>many encounters.</h2></div><div class="section-index">FORMATS & ACTIVITIES</div></div>
+  <div class="experience-grid reveal">
+    <article class="experience-card"><div class="shape"></div><span class="num">01 / IMMERSIVE CULTURE</span><h3>Step inside a story.</h3><p>National pavilions, virtual reality and 360° immersive environments introduce students to cultural heritage and contemporary perspectives.</p></article>
+    <article class="experience-card"><div class="shape"></div><span class="num">02 / SENSORY INSTALLATIONS</span><h3>Experience differently.</h3><p>Multisensory installations invite visitors to explore cultural themes through space, sound, images and interaction.</p></article>
+    <article class="experience-card"><div class="shape"></div><span class="num">03 / ART & DIALOGUE</span><h3>Create together.</h3><p>Participatory artistic workshops and thematic seminars open conversations about identity, migration, diversity and prejudice.</p></article>
+    <article class="experience-card"><div class="shape"></div><span class="num">04 / FUTURE MAKERS</span><h3>Turn ideas into action.</h3><p>Collaborative challenges connect young participants with technology, teamwork, problem-solving and sustainability.</p></article>
+  </div>
+</section>
+<section class="partners" id="partners">
+  <div class="section-head reveal"><div><div class="eyebrow" style="color:var(--yellow)">04 / THE PARTNERSHIP</div><h2>Different places.<br>One shared project.</h2></div><div class="section-index" style="color:#c9ceff">TRANSNATIONAL COOPERATION</div></div>
+  <div class="partner-layout reveal">
+    <div class="mapbox">
+      <svg viewBox="0 0 560 360" role="img" aria-label="Illustrative network of European partner countries">
+        <path d="M75 92 L150 62 L220 96 L300 72 L385 112 L465 88 M150 62 L190 190 L300 72 M190 190 L300 245 L385 112 M300 245 L465 88 M190 190 L95 270" fill="none" stroke="#f6d84a" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/>
+        <g fill="#ff6b35" stroke="#fffdf6" stroke-width="2"><circle cx="75" cy="92" r="8"/><circle cx="150" cy="62" r="8"/><circle cx="220" cy="96" r="8"/><circle cx="300" cy="72" r="8"/><circle cx="385" cy="112" r="8"/><circle cx="465" cy="88" r="8"/><circle cx="190" cy="190" r="8"/></g>
+        <g fill="#fffdf6" font-family="DM Mono, monospace" font-size="12"><text x="48" y="75">OSLO</text><text x="125" y="42">COPENHAGEN</text><text x="194" y="78">VILNIUS</text><text x="276" y="52">AMSTERDAM</text><text x="363" y="94">TIRANA</text><text x="443" y="70">FLORENCE</text><text x="163" y="216">MADRID</text></g>
+      </svg>
+      <div class="map-note">ILLUSTRATIVE PARTNER NETWORK · NOT A GEOGRAPHIC MAP</div>
+    </div>
+    <div class="partner-list">
+      <div class="partner"><strong>Italy</strong><span>BIBELE · Lead partner</span></div>
+      <div class="partner"><strong>Lithuania</strong><span>Vilnius · VR pavilion</span></div>
+      <div class="partner"><strong>Albania</strong><span>Tirana · Seminars</span></div>
+      <div class="partner"><strong>Netherlands</strong><span>Amsterdam · Installations</span></div>
+      <div class="partner"><strong>Spain</strong><span>Madrid · Art workshops</span></div>
+      <div class="partner"><strong>Denmark</strong><span>Copenhagen · Challenges</span></div>
+      <div class="partner"><strong>Norway</strong><span>Oslo · Sustainability</span></div>
+    </div>
+  </div>
+</section>
+<section class="roadmap" id="roadmap">
+  <div class="section-head reveal"><div><div class="eyebrow">05 / PROJECT DEVELOPMENT</div><h2>From planning<br>to public encounter.</h2></div><div class="section-index">23–24 MONTHS</div></div>
+  <div class="timeline reveal">
+    <div class="phase"><div class="month">M01 — M07</div><h3>Preparation</h3><p>Partnership coordination, operational planning, and definition of the project's technical and pedagogical framework.</p></div>
+    <div class="phase"><div class="month">M08 — M18</div><h3>Development & prototyping</h3><p>Creation of cultural content, immersive technologies, pavilion concepts and educational materials, followed by internal prototype testing.</p></div>
+    <div class="phase"><div class="month">M19 — M21</div><h3>The fair in Florence</h3><p>Set-up and delivery of the cultural fair, including seminars, artistic workshops and collaborative challenges for the student audience.</p></div>
+    <div class="phase"><div class="month">M22 — M23</div><h3>Evaluation & closure</h3><p>Collection of feedback, analysis of project outcomes, and preparation of technical and financial reporting.</p></div>
+  </div>
+</section>
+<section class="impact">
+  <div class="section-head reveal"><div><div class="eyebrow" style="color:#1726d4">06 / SCALE & INTENDED IMPACT</div><h2>Designed to reach<br>beyond the event.</h2></div><div class="section-index">PROJECT FRAMEWORK</div></div>
+  <div class="impact-grid reveal">
+    <div class="metric"><strong>5,000</strong><span>Students targeted</span></div>
+    <div class="metric"><strong>7</strong><span>Work packages</span></div>
+    <div class="metric"><strong>€1.73M</strong><span>Estimated total budget</span></div>
+  </div>
+  <p class="impact-note reveal">The proposal combines youth participation, cultural cooperation and digital experimentation. Its intended legacy includes reusable educational resources, shared cultural content and a model that could be adapted to other European contexts.</p>
+</section>
+<footer class="footer">
+  <div><div class="eyebrow" style="color:var(--yellow)">A PROJECT CONCEPT</div><h2>Europe is closer<br>when we meet.</h2></div>
+  <small>EUROPE ON THE ROAD<br>INTERACTIVE CULTURAL FAIR FOR YOUNG EUROPEANS<br><br>PROJECT PROPOSAL · FLORENCE, ITALY</small>
+</footer>
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
