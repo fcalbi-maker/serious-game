@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logic Decoding Manual - Analyst Interface</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 15mm;
+            background-color: #ffffff;
+            @bottom-right {
+                content: "ANALYST EXCLUSIVE USE • Page " counter(page);
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 8pt;
+                color: #94a3b8;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-container {
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 18pt;
+            color: #1e3a8a;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+			text-shadow:
+                0 0 5px #00e5ff,
+                0 0 10px #00e5ff;
+        }
+
+        .security-notice {
+            font-size: 8.5pt;
+            font-weight: bold;
+            color: #dc2626;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        h2 {
+            font-size: 12pt;
+            color: #2563eb;
+            border-left: 4px solid #2563eb;
+            padding-left: 8px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .instruction-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            font-size: 9.5pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 6px 8px;
+            border: 1px solid #1e293b;
+        }
+
+        td {
+            padding: 12px 8px;
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .image-id-cell {
+            font-weight: bold;
+            color: #2563eb;
+            text-align: center;
+            width: 15%;
+            background-color: #f1f5f9;
+        
+            font-size: 28pt;
+            line-height: 1;
+        }
+ 
+        .noise-text {
+            color: #64748b;
+            font-style: italic;
+            font-size: 8.5pt;
+        }
+
+        .action-text {
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .alert-box {
+            background-color: #fff5f5;
+            border: 1px solid #fee2e2;
+            border-left: 4px solid #c53030;
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .alert-title {
+            font-weight: bold;
+            color: #c53030;
+            text-transform: uppercase;
+            font-size: 9.5pt;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Logic Decoding Manual</h1>
+        <div class="security-notice">Exclusive Use: ANALYST — Strict Prohibition of Voice Communication</div>
+    </div>
+
+    <div class="instruction-box" style="border-left: 4px solid #dc2626;">
+        <strong>OPERATIONAL DIRECTIVE FOR THE ANALYST:</strong> Your role consists of filtering raw data under time stress. You receive symbol descriptions from BETA via text chat. Cross-reference them with the table below by identifying the correct image identifier, exclude the italicized noise strings, and transmit the actual numerical data to the COORDINATOR exclusively via text.
+    </div>
+
+    <h2>Section 1: Primary Alignment Matrix (Non-Sequential Lookup)</h2>
+    <p>When a new game round is activated, locate the image identifier matching the description provided by BETA. Note: the table contains pure distraction elements designed to interfere with decoding.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Image Reference</th>
+                <th>Logic Protocol</th>
+                <th>Cognitive Noise Factor (Ignore)</th>
+                <th>Actual Action (Knob Configuration)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="image-id-cell">⊞</td>
+                <td><code>PROT-OMEGA</code></td>
+                <td class="noise-text">Estimated molecular mass: 14.07 u on active BUS channel</td>
+                <td class="action-text">Knob A: 5 | Knob B: 6</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">❧</td>
+                <td><code>PROT-SIGMA</code></td>
+                <td class="noise-text">Active silicon resistance on shunt node 12</td>
+                <td class="action-text">Knob A: 3 | Knob B: 5</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">✣</td>
+                <td><code>PROT-DELTA</code></td>
+                <td class="noise-text">BUS clock frequency sampled at 2.4 GHz nominal</td>
+                <td class="action-text">Knob A: 2 | Knob B: 7</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">✤</td>
+                <td><code>PROT-KAPPA</code></td>
+                <td class="noise-text">Critical thermal tolerance detected on inner core</td>
+                <td class="action-text">Knob A: 4 | Knob B: 1</td>
+            </tr>
+            <tr style="background-color: #fef2f2;">
+                <td class="image-id-cell" style="color: #991b1b;">◉</td>
+                <td class="noise-text"><code>PROT-ECHO [NOISE 1]</code></td>
+                <td class="noise-text">Dynamic allocation error on network buffer 0x09</td>
+                <td class="noise-text" style="font-weight: bold; color: #991b1b;">INERT SYSTEM - DO NOT SEND DATA</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">⊠</td>
+                <td><code>PROT-ZETA</code></td>
+                <td class="noise-text">Optimal prismatic optical refraction on focal lens</td>
+                <td class="action-text">Knob A: 1 | Knob B: 9</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">⌘</td>
+                <td><code>PROT-THETA</code></td>
+                <td class="noise-text">Azimuthal aiming axis pre-calibrated to zero</td>
+                <td class="action-text">Knob A: 9 | Knob B: 0</td>
+            </tr>
+            <tr style="background-color: #fef2f2;">
+                <td class="image-id-cell" style="color: #991b1b;">✦</td>
+                <td class="noise-text"><code>PROT-UPSILON [NOISE 2]</code></td>
+                <td class="noise-text">Vector superposition detected on auxiliary quadrant</td>
+                <td class="noise-text" style="font-weight: bold; color: #991b1b;">NULL VALUE - IGNORE ROUND</td>
+            </tr>
+            <tr>
+                <td class="image-id-
