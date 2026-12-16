@@ -221,4 +221,64 @@
                 <td class="noise-text" style="font-weight: bold; color: #991b1b;">NULL VALUE - IGNORE ROUND</td>
             </tr>
             <tr>
-                <td class="image-id-
+                <td class="image-id-cell">✥</td>
+                <td><code>PROT-BETA</code></td>
+                <td class="noise-text">Variable-density honeycomb structure on shell module</td>
+                <td class="action-text">Knob A: 8 | Knob B: 3</td>
+            </tr>
+            <tr style="background-color: #fef2f2;">
+                <td class="image-id-cell" style="color: #991b1b;">⌖</td>
+                <td class="noise-text"><code>PROT-PHI [NOISE 3]</code></td>
+                <td class="noise-text">Magnetic core saturation caused by parasitic induction</td>
+                <td class="noise-text" style="font-weight: bold; color: #991b1b;">CORRUPTED DATA - REJECT INPUT</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">☍</td>
+                <td><code>PROT-GAMMA</code></td>
+                <td class="noise-text">Redundant logic loop intercepted in auxiliary firmware</td>
+                <td class="action-text">Knob A: 7 | Knob B: 4</td>
+            </tr>
+            <tr>
+                <td class="image-id-cell">⟢</td>
+                <td><code>PROT-ALPHA</code></td>
+                <td class="noise-text">Deprecated source code hardware revision 2024</td>
+                <td class="action-text">Knob A: 6 | Knob B: 2</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Section 2: Attitude Compensation Protocol</h2>
+    <p>After adjusting the knobs, the system attitude will undergo an imbalance reported numerically by BETA. Calculate the geometric countermeasure by applying the <strong>algebraic sign inversion rule</strong>:</p>
+    <div class="instruction-box">
+        <ul>
+            <li>If BETA detects a <strong>NEGATIVE PITCH</strong> value (e.g., <code>-15°</code>) ➔ Instruct the COORDINATOR to have ALPHA set the <strong>Pitch slider to a POSITIVE value</strong> (e.g., <code>+15°</code>).</li>
+            <li>If BETA detects a <strong>POSITIVE ROLL</strong> value (e.g., <code>+30°</code>) ➔ Instruct the COORDINATOR to have ALPHA set the <strong>Roll slider to a NEGATIVE value</strong> (e.g., <code>-30°</code>).</li>
+        </ul>
+        <span class="noise-text">Distraction calculation: Stabilization requires balancing the induced Coriolis angle ($Pitch^2 \times Roll$). Ignore this formula.</span>
+    </div>
+
+    <h2>Section 3: Auxiliary Procedures for Critical Events (Observer Input)</h2>
+    <p>During the session, the external Observer has the authority to introduce specific complications and operational contingencies in real time to challenge the team:</p>
+    
+    <div class="alert-box">
+        <div class="alert-title">⚠️ Activation of External Variables and Complications</div>
+        <p style="margin-bottom: 8px;">The Observer may introduce the following three scenario alterations at any moment:</p>
+        <ul style="margin-bottom: 5px; padding-left: 20px;">
+            <li><strong>Warning Lights / Alarm Generation:</strong> Sudden activation of fault indicator lights or anomalies on console hardware modules.</li>
+            <li><strong>Pitch and Roll Manipulation:</strong> Arbitrary alteration and destabilization of geometric attitude parameters at will.</li>
+            <li><strong>Chat Silence Activation:</strong> Scheduled interruption and immediate lockout of on-screen text communication.</li>
+        </ul>
+        <p style="margin-top: 8px; margin-bottom: 0; font-weight: bold; color: #9b2c2c;">
+            INTERVENTION PROTOCOL: Should the Observer introduce one or more of these variables, players must pay utmost attention to promptly regain control of the situation. The flow of the current game round must be adjusted accordingly, adapting information workflows and execution timing to the strict rules imposed by the Observer at that moment.
+        </p>
+    </div>
+
+    <h2>Section 4: Network Protocols and Session Management</h2>
+    <p>Overall game progression responds to two global macro-commands triggered from the external Observer interface:</p>
+    <ul>
+        <li><code>NEW GAME</code>: Initializes the simulation environment. Clears your text chat history, resets the COORDINATOR's main timer to 10:00, and zeros out ALPHA and BETA's error indicators.</li>
+        <li><code>END GAME</code>: Forces immediate termination of the session. Stops the timer, freezes controls across all interfaces, and compiles the final log file for team performance evaluation.</li>
+    </ul>
+
+</body>
+</html>
